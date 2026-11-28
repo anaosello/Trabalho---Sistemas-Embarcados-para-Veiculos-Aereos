@@ -13,8 +13,7 @@ O código-base é o firmware YMFC-AL de um quadricóptero com Arduino Uno.
 | E | Esther Vieira Parise Bianchini | 15636362 |
 | H | Hugo Ayello Paura | 15575883 |
 
-Cada integrante é responsável pelas contribuições do seu grupo; a autoria de cada commit está registrada no histórico do Git.
-
+Cada integrante é responsável pelas contribuições do seu grupo.
 ## Contribuições
 
 | Grupo | Área de contribuição | Documentação |
