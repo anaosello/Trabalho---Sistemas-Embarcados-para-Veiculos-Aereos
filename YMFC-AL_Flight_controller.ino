@@ -92,6 +92,9 @@ boolean gyro_angles_set;
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 void setup(){
   //Serial.begin(57600);
+  //Teste do MPU-6050: linha criada no dia do teste com o drone montado, para conferir o funcionamento do sensor.
+  //Para usar, descomente o Serial.begin acima, esta linha e o bloco de impressao em gyro_signalen().
+  //Serial.println("ACC_X,ACC_Y,ACC_Z,GYRO_X,GYRO_Y,GYRO_Z,TEMP");
   //Copy the EEPROM data for fast access data.
   for(start = 0; start <= 35; start++)eeprom_data[start] = EEPROM.read(start);
   start = 0;                                                                //Set start back to zero.
@@ -445,6 +448,28 @@ void gyro_signalen(){
     gyro_axis[1] = Wire.read()<<8|Wire.read();                              //Read high and low part of the angular data.
     gyro_axis[2] = Wire.read()<<8|Wire.read();                              //Read high and low part of the angular data.
     gyro_axis[3] = Wire.read()<<8|Wire.read();                              //Read high and low part of the angular data.
+
+    //Teste do MPU-6050: bloco criado no dia do teste com o drone montado, para conferir o funcionamento do sensor.
+    //Mostra no monitor serial, a cada 500 ms, os valores brutos do acelerometro, do giroscopio e da temperatura.
+    //Fica comentado porque a impressao no Serial gasta tempo dentro do laco de 4 ms do controlador.
+    //static unsigned long last_print = 0;
+    //if (millis() - last_print >= 500) {
+    //  last_print = millis();
+    //  Serial.print("ACC X: ");
+    //  Serial.print(acc_axis[1]);
+    //  Serial.print(" | ACC Y: ");
+    //  Serial.print(acc_axis[2]);
+    //  Serial.print(" | ACC Z: ");
+    //  Serial.print(acc_axis[3]);
+    //  Serial.print(" | GYRO X: ");
+    //  Serial.print(gyro_axis[1]);
+    //  Serial.print(" | GYRO Y: ");
+    //  Serial.print(gyro_axis[2]);
+    //  Serial.print(" | GYRO Z: ");
+    //  Serial.print(gyro_axis[3]);
+    //  Serial.print(" | TEMP: ");
+    //  Serial.println(temperature);
+    //}
   }
 
   if(cal_int == 2000){
